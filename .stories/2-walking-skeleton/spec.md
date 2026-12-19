@@ -194,6 +194,7 @@ examples        = 1924 · 1945-06 · 1945-06-12 · 1945~ · 1952? · 1952% · ..
   - The view starts fitted to all pins.
 - **Problems from the loader** are logged to the console and don't block the map.
 - **Privacy notice page:**
+  - It names the site operator as the controller: Miro Rybysc, contact `botanisch_polymer.0n@icloud.com` (the user's decision, 2026-12-19).
   - No cookies are set.
   - It names OpenFreeMap (an independent controller; access logs without IP addresses, kept 7 days; servers at Hetzner in DE and FI, delivered via Cloudflare under EU Standard Contractual Clauses) and GitHub (Pages hosting) as the parties receiving visitors' IP addresses.
   - It states legitimate interest under Art. 6(1)(f) DSGVO as the basis.

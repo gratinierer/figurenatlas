@@ -11,6 +11,7 @@ Scope:
 - One GitHub Actions workflow on push to `main`: check out, run the index generator (Node, standard library, no install), then upload and deploy with GitHub's official Pages actions. It runs no validation, tests, installs or other build.
 - The workflow uploads the site folder `web/` as it is: the page, the privacy notice, the committed MapLibre files, the loader, `books/`, `movies/`, `schemas/` and the generated index. Repo tooling, story documents and agent docs sit outside `web/`, so they are never published and no copy step is needed (spec "Deployment", site folder).
 - The privacy notice page names:
+  - the site operator as the controller: Miro Rybysc, contact `botanisch_polymer.0n@icloud.com`;
   - OpenFreeMap: an independent controller, with access logs kept without IP addresses for 7 days, servers at Hetzner in DE and FI, delivered via Cloudflare under EU Standard Contractual Clauses;
   - GitHub, as the Pages host.
 
@@ -23,5 +24,6 @@ The first push and the browser smoke check are the user's, so this ticket is `re
 - [ ] The workflow has only the checkout, generate-index and Pages upload/deploy steps.
 - [ ] After the user pushes, the workflow run is green and the site is live at `gratinierer.github.io/figurenatlas/`.
 - [ ] Manual smoke check on the live URL: both Oskar pins show, popups open with the right text, zoom and pan work, the map credit is visible, and the privacy notice is linked and reachable.
+- [ ] The privacy notice names Miro Rybysc as the controller, with the contact address `botanisch_polymer.0n@icloud.com`.
 - [ ] No cookies are set (the browser storage view is empty for the site).
 - [ ] The generated index is served live but absent from the repo.
