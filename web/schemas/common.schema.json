@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "Shared definitions",
+  "$defs": {
+    "langCode": {
+      "description": "BCP 47 language tag, lowercase primary subtag, e.g. de, en, fr, pl, pt-BR.",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?$"
+    },
+    "localizedText": {
+      "description": "Map from language tag to text. At least one entry. Display falls back: UI language -> en -> the work's original_language -> first entry.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/langCode" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "slug": {
+      "description": "Folder and file names: lowercase ASCII, digits, single hyphens. Umlauts transliterated (ä->ae, ö->oe, ü->ue, ß->ss).",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "workRef": {
+      "description": "Path-style ID of a work: <books|movies>/<work-slug>. Reserved for later linking; not used by the app yet.",
+      "type": "string",
+      "pattern": "^(books|movies)/[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "characterRef": {
+      "description": "Path-style ID of a character: <books|movies>/<work-slug>/<character-slug>. Reserved for later linking.",
+      "type": "string",
+      "pattern": "^(books|movies)/[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "wikidataId": {
+      "description": "Optional Wikidata item ID, e.g. Q1792. Helps dedupe and link later.",
+      "type": "string",
+      "pattern": "^Q[1-9][0-9]*$"
+    },
+    "edtfDate": {
+      "description": "EDTF level-1 subset: YYYY, YYYY-MM or YYYY-MM-DD (optional leading - for BCE), optionally followed by ~ (approximate), ? (uncertain) or % (both). Precision is the number of parts written.",
+      "type": "string",
+      "pattern": "^-?[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?[~?%]?$",
+      "examples": ["1924", "1945-06", "1945-06-12", "1945~", "1952?"]
+    },
+    "edtfDateOrOpen": {
+      "description": "As edtfDate, or '..' for an open or unknown end.",
+      "anyOf": [
+        { "$ref": "#/$defs/edtfDate" },
+        { "const": ".." }
+      ]
+    },
+    "creator": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "wikidata": { "$ref": "#/$defs/wikidataId" }
+      }
+    }
+  }
+}

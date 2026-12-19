@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>figurenatlas</title>
+  <link rel="stylesheet" href="vendor/maplibre-gl-6.23.0/maplibre-gl.css">
+  <style>
+    html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+    #map { position: absolute; inset: 0; }
+  </style>
+</head>
+<body>
+<div id="map"></div>
+<script type="module">
+  import { AttributionControl, LngLatBounds, Map, Marker, NavigationControl, Popup }
+    from "./vendor/maplibre-gl-6.23.0/maplibre-gl.mjs";
+  import { loadData } from "./loader.js";
+
+  // Until the language fallback lands (ticket 07), show the first entry of a text map.
+  const text = (map) => Object.values(map)[0];
+
+  // Data text goes in as text only, never as HTML (SECURITY_RULES 8).
+  function popupContent(lines) {
+    const box = document.createElement("div");
+    for (const line of lines) box.append(Object.assign(document.createElement("div"), { textContent: line }));
+    return box;
+  }
+
+  const map = new Map({
+    container: "map",
+    style: "https://tiles.openfreemap.org/styles/liberty",
+    center: [10, 51],
+    zoom: 4,
+    attributionControl: false,
+  });
+  map.addControl(new NavigationControl(), "top-right");
+  map.addControl(new AttributionControl({ compact: false }), "bottom-right");
+  map.on("error", (event) => console.error(event.error ?? event));
+
+  const { works } = await loadData();
+  const bounds = new LngLatBounds();
+  for (const work of works) {
+    for (const character of work.characters) {
+      for (const { data: { place } } of character.places) {
+        const content = popupContent([text(character.data.name), text(work.data.title), text(place.name)]);
+        new Marker().setLngLat([place.lon, place.lat]).setPopup(new Popup().setDOMContent(content)).addTo(map);
+        bounds.extend([place.lon, place.lat]);
+      }
+    }
+  }
+  if (!bounds.isEmpty()) map.fitBounds(bounds, { padding: 60, maxZoom: 10, animate: false });
+</script>
+</body>
+</html>

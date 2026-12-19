@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/book.schema.json",
+  "title": {
+    "de": "Die Blechtrommel",
+    "en": "The Tin Drum",
+    "fr": "Le Tambour"
+  },
+  "original_language": "de",
+  "authors": [{ "name": "Günter Grass" }],
+  "published": "1959"
+}
