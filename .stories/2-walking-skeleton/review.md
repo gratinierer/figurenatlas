@@ -18,6 +18,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-19T14:05 | review | 1f6b3d10ffac | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5, orchestrated by claude-opus-5-5) | 0 new, 3 resolved (closure audit held), 1 still open | delta: 06, 09 and the Label removals in done/01–05; auto round 2; same-family reviewer, weaker independence; security skipped: empty, no Accepted ADR |
 | 2026-12-19T14:10 | walkthrough | — | claude-opus-5-5 (address-story-review-findings auto) | 0 new, 0 resolved, 1 still open | auto walkthrough, not a review pass; R3 skipped as still waiting on the user (no commits to 10, 06 or spec.md since be02d6f) |
 | 2026-12-19T14:20 | walkthrough | — | claude-opus-5-5 with the user (address-story-review-findings) | 0 new, 1 resolved, 0 still open | walkthrough, not a review pass; R3 resolved on the user's choice (b), a separate `web/` site folder |
+| 2026-12-19T14:30 | review | 66a1b2a20622 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 1 new, 0 resolved, 1 still open | delta: R3's edits to spec.md, 06, 09, 10; closure audit: R3 evidence holds; advisories R6, R7, R8, R10 re-checked, unchanged; same-family reviewer, weaker independence; security skipped: empty, no Accepted ADR |
 
 ## Findings
 
@@ -33,6 +34,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | R8 | advisory | consistency | 08, 09, spec.md | 08's criterion "dev dependencies install locally with one documented command" has no documentation place in 08 (the README is 09), and the `scripts/check` skeleton header says CI and deploy should pass it, against the spec's "never in CI". failed test: the implementer can resolve both inline and nothing breaks. | 2026-12-19: R8 found. |
 | R9 | advisory | consistency | issues/done/04, spec.md | Ticket 04's Answer names the spike's Python `gen.py` as the generator; the spec and 06 port it to Node standard library, and the Answer isn't marked superseded on this point. failed test: the spec is the later source and states Node plainly. | 2026-12-19: R9 found. |
 | R10 | advisory | completeness | spec.md, 10 | The privacy notice (spec "Privacy notice page", ticket 10) names only third-party recipients, not the site operator as controller or a contact. failed test: no repo rule or spec line requires it, and the legal need is outside the story's sources. | 2026-12-19: R10 found. |
+| R11 | open | consistency | 06 | Ticket 06's new criterion "nothing in `web/` is git-ignored (`git check-ignore` finds nothing)" contradicts its own scope and criterion that the generated index is git-ignored, since spec "Deployment" puts that index inside `web/`; the criterion needs an exception for the generated index. | 2026-12-19: R11 found. |
 
 ## Notes on R3
 
