@@ -17,7 +17,7 @@
     from "./vendor/maplibre-gl-6.23.0/maplibre-gl.mjs";
   import { formatSpan, loadData, pickText } from "./loader.js";
 
-  const language = navigator.language.split("-")[0];
+  const language = navigator.language;
 
   // Data text goes in as text only, never as HTML (SECURITY_RULES 8).
   function popupContent(lines) {

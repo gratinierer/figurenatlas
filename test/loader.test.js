@@ -131,6 +131,13 @@ test("text is picked in the UI language, then en, then the work's original langu
   assert.equal(pickText({ de: "Oskar Matzerath" }, "pl", "it"), "Oskar Matzerath");
 });
 
+test("a regional UI language picks its own entry first, then its primary language", () => {
+  const title = { "pt-BR": "O Tambor (BR)", pt: "O Tambor", en: "The Tin Drum" };
+  assert.equal(pickText(title, "pt-BR", "de"), "O Tambor (BR)");
+  assert.equal(pickText(title, "pt-PT", "de"), "O Tambor");
+  assert.equal(pickText({ de: "Die Blechtrommel", en: "The Tin Drum" }, "de-AT", "de"), "Die Blechtrommel");
+});
+
 test("a date reads at its written precision, marking approximate, uncertain, both and BCE", () => {
   assert.equal(formatDate("1924"), "1924");
   assert.equal(formatDate("1945-06"), "1945-06");

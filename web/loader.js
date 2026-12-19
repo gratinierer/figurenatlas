@@ -63,9 +63,11 @@ function assemble(loaded, problems) {
   }));
 }
 
-// Picks from a language map: UI language, then en, then the work's original language, then the first entry.
+// Picks from a language map: the UI language tag (e.g. pt-BR), its primary subtag (pt), then en,
+// then the work's original language, then the first entry.
 export function pickText(text, language, originalLanguage) {
-  return text[language] ?? text.en ?? text[originalLanguage] ?? Object.values(text)[0];
+  const primary = String(language).split("-")[0];
+  return text[language] ?? text[primary] ?? text.en ?? text[originalLanguage] ?? Object.values(text)[0];
 }
 
 // Turns an EDTF-subset date (-?YYYY[-MM[-DD]] plus ~ ? or %) into text at its written precision:
