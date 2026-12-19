@@ -1,6 +1,5 @@
 # 03: Map stack
 
-Label: ready-for-human
 Type: prototype
 Blocked by:
 Claimed: yes

@@ -1,6 +1,5 @@
 # 04: Data delivery without a CI build
 
-Label: ready-for-human
 Type: prototype
 Blocked by: 02
 Claimed: yes

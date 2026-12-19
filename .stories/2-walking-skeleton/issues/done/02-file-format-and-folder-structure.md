@@ -1,6 +1,5 @@
 # 02: File format and folder structure
 
-Label: ready-for-human
 Type: prototype
 Blocked by:
 Claimed: yes

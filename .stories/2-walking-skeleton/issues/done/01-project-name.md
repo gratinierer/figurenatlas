@@ -1,6 +1,5 @@
 # 01: Project name
 
-Label: ready-for-human
 Type: prototype
 Blocked by:
 Claimed: yes

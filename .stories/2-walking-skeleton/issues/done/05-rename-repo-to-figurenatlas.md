@@ -1,5 +1,3 @@
-Label: ready-for-human
-
 # 05: Rename the repo to figurenatlas
 
 ## What to build
