@@ -15,10 +15,9 @@
 <script type="module">
   import { AttributionControl, LngLatBounds, Map, Marker, NavigationControl, Popup }
     from "./vendor/maplibre-gl-6.23.0/maplibre-gl.mjs";
-  import { loadData } from "./loader.js";
+  import { formatSpan, loadData, pickText } from "./loader.js";
 
-  // Until the language fallback lands (ticket 07), show the first entry of a text map.
-  const text = (map) => Object.values(map)[0];
+  const language = navigator.language.split("-")[0];
 
   // Data text goes in as text only, never as HTML (SECURITY_RULES 8).
   function popupContent(lines) {
@@ -38,12 +37,20 @@
   map.addControl(new AttributionControl({ compact: false }), "bottom-right");
   map.on("error", (event) => console.error(event.error ?? event));
 
-  const { works } = await loadData();
+  const { works, problems } = await loadData();
+  for (const problem of problems) console.warn(problem);
   const bounds = new LngLatBounds();
   for (const work of works) {
+    const text = (map) => pickText(map, language, work.data.original_language);
     for (const character of work.characters) {
-      for (const { data: { place } } of character.places) {
-        const content = popupContent([text(character.data.name), text(work.data.title), text(place.name)]);
+      for (const { data: { place, spans } } of character.places) {
+        const placeName = text(place.name);
+        const content = popupContent([
+          text(character.data.name),
+          text(work.data.title),
+          place.name_in_work && place.name_in_work !== placeName ? `${placeName} (${place.name_in_work})` : placeName,
+          ...spans.map((span) => span.note ? `${formatSpan(span)}: ${text(span.note)}` : formatSpan(span)),
+        ]);
         new Marker().setLngLat([place.lon, place.lat]).setPopup(new Popup().setDOMContent(content)).addTo(map);
         bounds.extend([place.lon, place.lat]);
       }
