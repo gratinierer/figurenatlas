@@ -22,7 +22,7 @@ The spike branches `proto/2-03-map-stack` and `proto/2-04-data-delivery` hold re
 - [ ] All four seed files validate against their schemas (a one-off check is fine; the check command is ticket 08).
 - [ ] The generator writes the index for the real tree, and its output is byte-identical across runs.
 - [ ] The generated index is git-ignored and absent from the commit.
-- [ ] Everything the page needs is inside `web/`, and nothing in `web/` is git-ignored (`git check-ignore` finds nothing).
+- [ ] Everything the page needs is inside `web/`, and nothing in `web/` is git-ignored except the generated index (`git check-ignore` matches only that one file).
 - [ ] Serving the site folder locally, the page shows two pins at Danzig and Düsseldorf, and each popup names Oskar Matzerath, *Die Blechtrommel* and the place.
 - [ ] Zoom and pan work, and the map credit is visible.
 - [ ] The page's `<title>` is "figurenatlas".
