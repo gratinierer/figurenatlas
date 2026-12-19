@@ -12,7 +12,7 @@ Used for:
 
 ## Repo
 
-- **Repo**: `gratinierer/character_map`
+- **Repo**: `gratinierer/figurenatlas`
 
 ## Numbering and references
 
