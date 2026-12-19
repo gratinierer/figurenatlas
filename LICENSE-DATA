@@ -1,0 +1,21 @@
+figurenatlas data licence
+
+The data files under web/books/ and web/movies/ (works, characters, places and
+their notes) are © 2026 the figurenatlas contributors and licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:    https://creativecommons.org/licenses/by/4.0/
+
+Attribution: "figurenatlas contributors, https://github.com/gratinierer/figurenatlas".
+
+By adding or changing a file under web/books/ or web/movies/ you license your
+contribution under CC BY 4.0.
+
+Everything else in this repository is code under the MIT licence in LICENSE,
+except:
+- web/vendor/maplibre-gl-6.23.0/ is MapLibre GL JS, under its own BSD-3-Clause
+  licence in web/vendor/maplibre-gl-6.23.0/LICENSE.txt;
+- the map tiles are not part of this repository. They are served by OpenFreeMap
+  and are © OpenMapTiles © OpenStreetMap contributors, OpenStreetMap data under
+  the Open Database License (ODbL), https://www.openstreetmap.org/copyright.
