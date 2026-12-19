@@ -13,8 +13,27 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 
 | Date | Kind | Reviewed | By | Findings | Notes |
 |---|---|---|---|---|---|
+| 2026-12-19T13:40 | review | e261d6643eb8 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5, orchestrated by claude-opus-5-5) | 10 new (6 advisory), 4 open | full: first review; auto round 1; same-family reviewer (no other vendor available), weaker independence; security skipped: empty (SECURITY_RULES.md has no content), no Accepted ADR, rules axis ran nothing |
 
 ## Findings
 
 | # | Status | Axis | Affects | Description | Comments |
 |---|---|---|---|---|---|
+| R1 | open | completeness | spec.md, 06, 09 | Spec "Name and repository" ("the name is used as the page title") and user story 13 are carried by no ticket: 06 never mentions the page `<title>`, and 09 covers only the README heading. | 2026-12-19: R1 found. |
+| R2 | open | completeness | spec.md, 09 | The PMTiles fallback (spec "Map page", user story 41: "a documented fallback") is documented by no ticket; 09's README scope omits it, and the only description is in the unpublished `artifacts/03-map-stack/README.md`. | 2026-12-19: R2 found. |
+| R3 | open | consistency | 10, 06, spec.md | The site layout is undecided: 10 excludes "repo tooling and story documents" from the published site, yet allows only checkout, generate-index and deploy steps, while `books/`, `movies/`, `schemas/` sit at the repo root and 06 speaks of "the site folder"; no ticket says where the page, loader and MapLibre files live. See Notes on R3. | 2026-12-19: R3 found. |
+| R4 | open | convention | issues/done/01–05 | Closed tickets 01–05 still carry `Label: ready-for-human`; `issue-tracker.md` "Closing an issue or story" says to delete the `Label:` line when moving a completed issue. | 2026-12-19: R4 found. |
+| R5 | advisory | staleness | map.md | `map.md` still lists the rename mechanics, the schema-validation tool and the README contents as "Not yet specified", and its Notes say "no CI build" and "all four tickets", though the spec and tickets 04/05 settled these. failed test: map.md is a wayfinder scratch file no implementer reads as a source of truth. | 2026-12-19: R5 found. |
+| R6 | advisory | staleness | spec.md | Spec "Name and repository" describes the rename as a future step, but ticket 05 is done (repo renamed, remote and github.md updated, Pages `build_type: workflow`). failed test: the text is decision history and no ticket still acts on it. | 2026-12-19: R6 found. |
+| R7 | advisory | completeness | 06, .gitignore | 06 requires the MapLibre files committed but names no path, while `.gitignore` ignores `dist/`, `lib/`, `build/` and `out`, so a copied `dist/` would be silently untracked; 06 has no tracked-file criterion. failed test: no path is chosen yet, so the failure is plausible but not demonstrable. | 2026-12-19: R7 found. |
+| R8 | advisory | consistency | 08, 09, spec.md | 08's criterion "dev dependencies install locally with one documented command" has no documentation place in 08 (the README is 09), and the `scripts/check` skeleton header says CI and deploy should pass it, against the spec's "never in CI". failed test: the implementer can resolve both inline and nothing breaks. | 2026-12-19: R8 found. |
+| R9 | advisory | consistency | issues/done/04, spec.md | Ticket 04's Answer names the spike's Python `gen.py` as the generator; the spec and 06 port it to Node standard library, and the Answer isn't marked superseded on this point. failed test: the spec is the later source and states Node plainly. | 2026-12-19: R9 found. |
+| R10 | advisory | completeness | spec.md, 10 | The privacy notice (spec "Privacy notice page", ticket 10) names only third-party recipients, not the site operator as controller or a contact. failed test: no repo rule or spec line requires it, and the legal need is outside the story's sources. | 2026-12-19: R10 found. |
+
+## Notes on R3
+
+Ticket 10's scope publishes "the page, the privacy notice, the committed MapLibre files, the loader, `books/`, `movies/`, `schemas/` and the generated index" and excludes "repo tooling and story documents". Its first acceptance criterion allows only "the checkout, generate-index and Pages upload/deploy steps". 06 speaks of "serving the site folder", and the spec's index paths are "relative to the site root". The `$schema` depth requires `books/` and `schemas/` to sit at the repo root.
+
+Two layouts are consistent, and the story picks neither:
+- **(a) the repo root is the site root.** Then excluding tooling and stories needs either a staging/copy step (which 10's criterion forbids) or accepting that they are published.
+- **(b) a separate site folder.** Then `books/` and `schemas/` sit outside it and must move in, which changes the `$schema` depths.
