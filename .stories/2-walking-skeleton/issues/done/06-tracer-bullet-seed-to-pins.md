@@ -1,5 +1,3 @@
-Label: ready-for-agent
-
 # 06: Tracer bullet: from the seed files to pins on a local map
 
 ## What to build

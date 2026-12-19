@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 06
 
 # 08: The check command
