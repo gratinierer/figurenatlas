@@ -28,3 +28,4 @@ A settled `spec.md` for the walking skeleton: every frame uncertainty retired by
 ## Out of scope
 
 - Filtering and search, book–film linking, fictional geographies, CI validation, polish (see `story.md` Out).
+- Visualisations beyond pins (paths between places in story order, clustering, heatmaps, data-driven styling, time animation): raised by the user during ticket 03; a later story. MapLibre supports them natively. See [Map stack](issues/done/03-map-stack.md).
