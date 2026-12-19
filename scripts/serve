@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Previews the site locally. Usage: scripts/serve [port]   (default 8000; see scripts/serve.js)
+exec node "$(dirname "$0")/serve.js" "$@"

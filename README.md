@@ -67,9 +67,11 @@ than 5 decimals, overlapping spans) do not fail it.
 To preview the map:
 
 ```sh
-node scripts/gen-index.js
-python3 -m http.server -d web 8000    # then open http://localhost:8000/
+scripts/serve    # or: npm start; then open http://localhost:8000/
 ```
+
+It regenerates the index and serves `web/`; pass another port as an argument, such as
+`scripts/serve 8080`. Stop it with Ctrl+C.
 
 ## Licences
 
