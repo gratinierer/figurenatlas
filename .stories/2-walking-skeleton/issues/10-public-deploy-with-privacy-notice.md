@@ -22,6 +22,7 @@ The first push and the browser smoke check are the user's, so this ticket is `re
 ## Acceptance criteria
 
 - [ ] The workflow has only the checkout, generate-index and Pages upload/deploy steps.
+- [ ] The workflow triggers only on push to `main` (no `pull_request_target` or fork trigger; `SECURITY_RULES.md` rule 13), grants exactly `contents: read`, `pages: write` and `id-token: write` and uses no secret besides `GITHUB_TOKEN` (rule 2), and uses only `actions/*` actions, each pinned to a version tag or commit SHA (rule 12).
 - [ ] After the user pushes, the workflow run is green and the site is live at `gratinierer.github.io/figurenatlas/`.
 - [ ] Manual smoke check on the live URL: both Oskar pins show, popups open with the right text, zoom and pan work, the map credit is visible, and the privacy notice is linked and reachable.
 - [ ] The privacy notice names Miro Rybysc as the controller, with the contact address `botanisch_polymer.0n@icloud.com`.
