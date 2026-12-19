@@ -1,0 +1,27 @@
+Label: ready-for-human
+Blocked by: 05, 06
+
+# 10: Public deploy on GitHub Pages, with a privacy notice
+
+## What to build
+
+Every push to `main` publishes the map at `gratinierer.github.io/figurenatlas/`, through a minimal Action that only generates the index and deploys. Before anything goes public, the site carries a privacy notice that says which services receive visitors' IP addresses (spec: "Deployment", "Map page"; tickets 03 and 04; user stories 1, 11, 12, 37–39).
+
+Scope:
+- One GitHub Actions workflow on push to `main`: check out, run the index generator (Node, standard library, no install), then upload and deploy with GitHub's official Pages actions. It runs no validation, tests, installs or other build.
+- The published site holds the page, the privacy notice, the committed MapLibre files, the loader, `books/`, `movies/`, `schemas/` and the generated index. Repo tooling and story documents are excluded.
+- The privacy notice page names:
+  - OpenFreeMap: an independent controller, with access logs kept without IP addresses for 7 days, servers at Hetzner in DE and FI, delivered via Cloudflare under EU Standard Contractual Clauses;
+  - GitHub, as the Pages host.
+
+  It states legitimate interest under Art. 6(1)(f) DSGVO as the basis and says that no cookies are set. The map page links to it.
+
+The first push and the browser smoke check are the user's, so this ticket is `ready-for-human` for its last step. An agent may build the workflow and the notice, but never pushes.
+
+## Acceptance criteria
+
+- [ ] The workflow has only the checkout, generate-index and Pages upload/deploy steps.
+- [ ] After the user pushes, the workflow run is green and the site is live at `gratinierer.github.io/figurenatlas/`.
+- [ ] Manual smoke check on the live URL: both Oskar pins show, popups open with the right text, zoom and pan work, the map credit is visible, and the privacy notice is linked and reachable.
+- [ ] No cookies are set (the browser storage view is empty for the site).
+- [ ] The generated index is served live but absent from the repo.
