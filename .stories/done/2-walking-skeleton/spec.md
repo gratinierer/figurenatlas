@@ -203,6 +203,8 @@ examples        = 1924 · 1945-06 · 1945-06-12 · 1945~ · 1952? · 1952% · ..
 
 ### Deployment
 
+> **Moved to story 3 (2026-12-19, the user's instruction).** The deploy workflow and the privacy notice page (this section and "Privacy notice page" under "Map page") are built by `.stories/3-public-deploy/`, ticket 01, formerly this story's ticket 10. Story 2 closed with everything else built and reviewed locally.
+
 - One GitHub Actions workflow, triggered on push to `main`.
 - **Steps:** check out the code, run the index generator (Node, standard library, about 1 s), then upload and deploy the site with GitHub's official Pages actions.
 - **Not in the workflow:** validation, tests, dependency installs and any other build.

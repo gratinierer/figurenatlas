@@ -1,15 +1,15 @@
 Label: ready-for-human
-Blocked by: 05, 06
+Blocked by: 2-walking-skeleton#05, 2-walking-skeleton#06
 
-# 10: Public deploy on GitHub Pages, with a privacy notice
+# 01: Public deploy on GitHub Pages, with a privacy notice
 
 ## What to build
 
-Every push to `main` publishes the map at `gratinierer.github.io/figurenatlas/`, through a minimal Action that only generates the index and deploys. Before anything goes public, the site carries a privacy notice that says which services receive visitors' IP addresses (spec: "Deployment", "Map page"; tickets 03 and 04; user stories 1, 11, 12, 37–39).
+Every push to `main` publishes the map at `gratinierer.github.io/figurenatlas/`, through a minimal Action that only generates the index and deploys. Before anything goes public, the site carries a privacy notice that says which services receive visitors' IP addresses (story 2's spec, `.stories/done/2-walking-skeleton/spec.md`: "Deployment", "Map page"; its tickets 03 and 04; its user stories 1, 11, 12, 37–39).
 
 Scope:
 - One GitHub Actions workflow on push to `main`: check out, run the index generator (Node, standard library, no install), then upload and deploy with GitHub's official Pages actions. It runs no validation, tests, installs or other build.
-- The workflow uploads the site folder `web/` as it is: the page, the privacy notice, the committed MapLibre files, the loader, `books/`, `movies/`, `schemas/` and the generated index. Repo tooling, story documents and agent docs sit outside `web/`, so they are never published and no copy step is needed (spec "Deployment", site folder).
+- The workflow uploads the site folder `web/` as it is: the page, the privacy notice, the committed MapLibre files, the loader, `books/`, `movies/`, `schemas/` and the generated index. Repo tooling, story documents and agent docs sit outside `web/`, so they are never published and no copy step is needed (story 2's spec "Deployment", site folder).
 - The privacy notice page names:
   - the site operator as the controller: Miro Rybysc, contact `botanisch_polymer.0n@icloud.com`;
   - OpenFreeMap: an independent controller, with access logs kept without IP addresses for 7 days, servers at Hetzner in DE and FI, delivered via Cloudflare under EU Standard Contractual Clauses;
