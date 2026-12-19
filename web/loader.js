@@ -13,14 +13,29 @@ async function getJson(url) {
 
 // Fetches base + "index.json", then every listed file that matches the data layout.
 // Paths outside the layout (including "..", absolute URLs) are never fetched.
+// Returns { works, problems }. Problems are text lines naming the file; the load never throws for them.
 export async function loadData(base = "./") {
   const { files } = await getJson(base + "index.json");
-  const paths = files.filter((path) => WORK_FILE.test(path) || CHARACTER_FILE.test(path));
-  const loaded = await Promise.all(paths.map(async (path) => [path, await getJson(base + path)]));
-  return { works: assemble(loaded) };
+  const problems = [];
+  const paths = files.filter((path) => {
+    if (WORK_FILE.test(path) || CHARACTER_FILE.test(path)) return true;
+    problems.push(`ignored, not in the data layout: ${path}`);
+    return false;
+  });
+  const loaded = await Promise.all(paths.map(async (path) => {
+    try {
+      return [[path, await getJson(base + path)]];
+    } catch (error) {
+      problems.push(`could not load ${path} (${error.message}), skipped`);
+      return [];
+    }
+  }));
+  return { works: assemble(loaded.flat(), problems), problems };
 }
 
-function assemble(loaded) {
+// Works and characters whose own file is missing are reported and left out, so every
+// returned work and character has its data.
+function assemble(loaded, problems) {
   const works = new Map();
   const work = (id) => works.get(id) ?? works.set(id, { id, characters: new Map() }).get(id);
   for (const [path, data] of loaded) {
@@ -37,7 +52,34 @@ function assemble(loaded) {
     if (fileSlug === "character") character.data = data;
     else character.places.push({ id: `${characterId}/${fileSlug}`, data });
   }
-  return [...works.values()].map(({ id, kind, data, characters }) => ({
-    id, kind, data, characters: [...characters.values()].map(({ id, data, places }) => ({ id, data, places })),
+  const complete = (missing) => ({ id, data }) => {
+    if (!data) problems.push(`${missing}, left out: ${id}`);
+    return Boolean(data);
+  };
+  return [...works.values()].filter(complete("work without its work file")).map(({ id, kind, data, characters }) => ({
+    id, kind, data,
+    characters: [...characters.values()].filter(complete("character without character.json"))
+      .map(({ id, data, places }) => ({ id, data, places })),
   }));
+}
+
+// Picks from a language map: UI language, then en, then the work's original language, then the first entry.
+export function pickText(text, language, originalLanguage) {
+  return text[language] ?? text.en ?? text[originalLanguage] ?? Object.values(text)[0];
+}
+
+// Turns an EDTF-subset date (-?YYYY[-MM[-DD]] plus ~ ? or %) into text at its written precision:
+// ~ approximate -> "c. 1945", ? uncertain -> "1952?", % both -> "c. 1952?", signed year -> "750 BCE".
+// Anything else is returned as written, so one bad file can't stop the page.
+export function formatDate(date) {
+  const match = /^(-?)(\d{4})((?:-\d{2}){0,2})([~?%]?)$/.exec(date);
+  if (!match) return String(date);
+  const [, minus, year, rest, mark] = match;
+  const text = minus ? `${Number(year)}${rest} BCE` : year + rest;
+  return (mark === "~" || mark === "%" ? "c. " : "") + text + (mark === "?" || mark === "%" ? "?" : "");
+}
+
+// Turns a span into "from – to"; ".." as `to` is an open or unknown end.
+export function formatSpan({ from, to }) {
+  return `${formatDate(from)} – ${to === ".." ? "…" : formatDate(to)}`;
 }
