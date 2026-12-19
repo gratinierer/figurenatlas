@@ -22,6 +22,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-19T14:35 | walkthrough | — | claude-opus-5-5 (address-story-review-findings auto) | 0 new, 1 resolved, 0 still open | auto walkthrough, not a review pass; R11 fixed in 06 |
 | 2026-12-19T14:45 | review | c78246a4a1e1 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 0 new, 0 resolved, 0 still open | delta: the R11 line in 06; closure audit: R11 evidence holds; advisory R7 re-checked, still advisory; reviewer applied materiality from the rows' wording without re-reading MATERIALITY.md; same-family reviewer, weaker independence; security skipped: empty, no Accepted ADR |
 | 2026-12-19T16:30 | review | d667b8542dab | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5, orchestrated by claude-opus-5-5) | 1 new, 0 resolved, 1 still open | full: the previous review recorded `security skipped`, and SECURITY_RULES.md now passes (dated 2026-12-19); closure audit: R10 evidence holds; advisories R5, R6, R9 still advisory, R7 and R8 no longer apply; mixed commit c7dd309 (code-review.md with web/loader.js, web/index.html, test/loader.test.js); same-family reviewer, weaker independence; auto round 1 |
+| 2026-12-19T16:35 | walkthrough | — | claude-opus-5-5 (address-story-review-findings auto, inside review-story auto loop) | 0 new, 1 resolved, 0 still open | auto walkthrough, not a review pass; R12 fixed in ticket 10 |
 
 ## Findings
 
