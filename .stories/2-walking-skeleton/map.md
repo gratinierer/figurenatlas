@@ -14,6 +14,11 @@ A settled `spec.md` for the walking skeleton: every frame uncertainty retired by
 
 <!-- one line per closed ticket: [title](issues/done/NN-*.md): gist -->
 
+- [Project name](issues/done/01-project-name.md): `figurenatlas`; repo renamed to `gratinierer/figurenatlas` before the first Pages deploy (URL `gratinierer.github.io/figurenatlas/`).
+- [File format and folder structure](issues/done/02-file-format-and-folder-structure.md): sketch adopted as-is: `books|movies/<work>/<character>/<place>.json`, path IDs, language maps, `lat`/`lon` + `scope`, EDTF-subset story-time spans; cross-field rules in `scripts/check`.
+- [Map stack](issues/done/03-map-stack.md): MapLibre GL JS 6.23 committed to the repo (no CDN) + OpenFreeMap `liberty` tiles + DSGVO privacy notice; self-hosted PMTiles (variant C) as fallback.
+- [Data delivery without a CI build](issues/done/04-data-delivery.md): D2, the deploy job generates `index.json` (not committed); the browser fetches it, then each file; loosens grill Q7 by one step, validation stays local.
+
 ## Not yet specified
 
 - Repo rename mechanics and timing against the first Pages deploy (settles once a name is picked).
