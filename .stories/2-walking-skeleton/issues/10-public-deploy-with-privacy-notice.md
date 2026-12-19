@@ -9,7 +9,7 @@ Every push to `main` publishes the map at `gratinierer.github.io/figurenatlas/`,
 
 Scope:
 - One GitHub Actions workflow on push to `main`: check out, run the index generator (Node, standard library, no install), then upload and deploy with GitHub's official Pages actions. It runs no validation, tests, installs or other build.
-- The published site holds the page, the privacy notice, the committed MapLibre files, the loader, `books/`, `movies/`, `schemas/` and the generated index. Repo tooling and story documents are excluded.
+- The workflow uploads the site folder `web/` as it is: the page, the privacy notice, the committed MapLibre files, the loader, `books/`, `movies/`, `schemas/` and the generated index. Repo tooling, story documents and agent docs sit outside `web/`, so they are never published and no copy step is needed (spec "Deployment", site folder).
 - The privacy notice page names:
   - OpenFreeMap: an independent controller, with access logs kept without IP addresses for 7 days, servers at Hetzner in DE and FI, delivered via Cloudflare under EU Standard Contractual Clauses;
   - GitHub, as the Pages host.

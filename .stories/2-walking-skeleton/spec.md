@@ -120,7 +120,7 @@ A thin end-to-end slice of **figurenatlas**, from contributor files to a live ma
 - **Schemas:**
   - JSON Schema draft 2020-12: one shared definitions schema and one schema each for book, movie, character and location.
   - They come from the ticket 02 artifact, adopted as they are.
-  - Each data file carries a relative `"$schema"` line. In the real layout `schemas/` sits beside `books/` and `movies/`, so it is two levels up from a work file and three levels up from character and place files. The artifact's example copies sit one level deeper.
+  - Each data file carries a relative `"$schema"` line. In the real layout `schemas/` sits beside `books/` and `movies/`, all three inside the site folder (see "Deployment"), so it is two levels up from a work file and three levels up from character and place files. The artifact's example copies sit one level deeper.
 
 From the 02 prototype schema, the date notation:
 
@@ -206,11 +206,11 @@ examples        = 1924 · 1945-06 · 1945-06-12 · 1945~ · 1952? · 1952% · ..
 - **Steps:** check out the code, run the index generator (Node, standard library, about 1 s), then upload and deploy the site with GitHub's official Pages actions.
 - **Not in the workflow:** validation, tests, dependency installs and any other build.
 - Pages is set to deploy from GitHub Actions.
-- The published site contains the page, the privacy notice, the committed MapLibre files, the loader, `books/`, `movies/`, `schemas/` and the generated index. Repo tooling and story documents are excluded.
+- **Site folder:** one folder, `web/`, is the published site root (not `site/`, which `.gitignore` ignores). It holds the page, the privacy notice, the committed MapLibre files, the loader, `books/`, `movies/`, `schemas/` and the generated index; the generator writes the index into it. Repo tooling (the check command, tests, the generator, dev dependencies), story documents and agent docs stay outside it. The Action uploads that folder as it is, so no copy step is needed. Settled by review finding R3.
 
 ### Licences and README
 
-- `LICENSE` holds MIT for the code. A data licence file holds CC BY 4.0 for everything under `books/` and `movies/`.
+- `LICENSE` holds MIT for the code. A data licence file holds CC BY 4.0 for everything under the site folder's `books/` and `movies/`.
 - **README:**
   - the name and a one-line description;
   - the live URL;
