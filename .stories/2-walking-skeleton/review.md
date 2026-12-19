@@ -20,6 +20,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-19T14:20 | walkthrough | — | claude-opus-5-5 with the user (address-story-review-findings) | 0 new, 1 resolved, 0 still open | walkthrough, not a review pass; R3 resolved on the user's choice (b), a separate `web/` site folder |
 | 2026-12-19T14:30 | review | 66a1b2a20622 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 1 new, 0 resolved, 1 still open | delta: R3's edits to spec.md, 06, 09, 10; closure audit: R3 evidence holds; advisories R6, R7, R8, R10 re-checked, unchanged; same-family reviewer, weaker independence; security skipped: empty, no Accepted ADR |
 | 2026-12-19T14:35 | walkthrough | — | claude-opus-5-5 (address-story-review-findings auto) | 0 new, 1 resolved, 0 still open | auto walkthrough, not a review pass; R11 fixed in 06 |
+| 2026-12-19T14:45 | review | c78246a4a1e1 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 0 new, 0 resolved, 0 still open | delta: the R11 line in 06; closure audit: R11 evidence holds; advisory R7 re-checked, still advisory; reviewer applied materiality from the rows' wording without re-reading MATERIALITY.md; same-family reviewer, weaker independence; security skipped: empty, no Accepted ADR |
 
 ## Findings
 
