@@ -17,6 +17,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-19T13:55 | walkthrough | — | claude-opus-5-5 (address-story-review-findings auto, inside review-story auto loop) | 0 new, 3 resolved, 1 still open | auto walkthrough, not a review pass; R1, R2, R4 fixed; R3 left open, needs the user |
 | 2026-12-19T14:05 | review | 1f6b3d10ffac | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5, orchestrated by claude-opus-5-5) | 0 new, 3 resolved (closure audit held), 1 still open | delta: 06, 09 and the Label removals in done/01–05; auto round 2; same-family reviewer, weaker independence; security skipped: empty, no Accepted ADR |
 | 2026-12-19T14:10 | walkthrough | — | claude-opus-5-5 (address-story-review-findings auto) | 0 new, 0 resolved, 1 still open | auto walkthrough, not a review pass; R3 skipped as still waiting on the user (no commits to 10, 06 or spec.md since be02d6f) |
+| 2026-12-19T14:20 | walkthrough | — | claude-opus-5-5 with the user (address-story-review-findings) | 0 new, 1 resolved, 0 still open | walkthrough, not a review pass; R3 resolved on the user's choice (b), a separate `web/` site folder |
 
 ## Findings
 
