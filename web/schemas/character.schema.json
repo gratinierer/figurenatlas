@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "character.schema.json",
+  "title": "Character (<books|movies>/<work-slug>/<character-slug>/character.json)",
+  "type": "object",
+  "required": ["name"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": {
+      "$ref": "common.schema.json#/$defs/localizedText",
+      "description": "Name per language; often only the original language is needed."
+    },
+    "description": { "$ref": "common.schema.json#/$defs/localizedText" },
+    "wikidata": { "$ref": "common.schema.json#/$defs/wikidataId" },
+    "same_character_as": {
+      "type": "array",
+      "description": "RESERVED, not used yet: the same character in another version of the work. Path IDs.",
+      "items": { "$ref": "common.schema.json#/$defs/characterRef" }
+    }
+  }
+}

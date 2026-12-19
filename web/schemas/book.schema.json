@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "book.schema.json",
+  "title": "Book (books/<work-slug>/book.json)",
+  "type": "object",
+  "required": ["title", "original_language", "authors", "published"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": {
+      "$ref": "common.schema.json#/$defs/localizedText",
+      "description": "Title per language. Must contain original_language (checked by scripts/check, not expressible here)."
+    },
+    "original_language": { "$ref": "common.schema.json#/$defs/langCode" },
+    "authors": {
+      "type": "array", "minItems": 1,
+      "items": { "$ref": "common.schema.json#/$defs/creator" }
+    },
+    "published": {
+      "$ref": "common.schema.json#/$defs/edtfDate",
+      "description": "First publication (publication time, not story time). Usually just the year."
+    },
+    "description": { "$ref": "common.schema.json#/$defs/localizedText" },
+    "wikidata": { "$ref": "common.schema.json#/$defs/wikidataId" },
+    "same_work_as": {
+      "type": "array",
+      "description": "RESERVED, not used yet: other versions of this work (e.g. the film). Path IDs.",
+      "items": { "$ref": "common.schema.json#/$defs/workRef" }
+    }
+  }
+}

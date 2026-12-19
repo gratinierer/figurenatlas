@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../schemas/location.schema.json",
+  "place": {
+    "name": { "de": "Danzig", "en": "Gdańsk", "pl": "Gdańsk", "fr": "Gdańsk" },
+    "name_in_work": "Danzig",
+    "lat": 54.352,
+    "lon": 18.6466,
+    "scope": "city",
+    "country": "PL"
+  },
+  "spans": [
+    {
+      "from": "1924",
+      "to": "1945~",
+      "note": {
+        "de": "Geburt und Kindheit in Langfuhr; verlässt Danzig nach Kriegsende.",
+        "en": "Born and raised in Langfuhr; leaves Danzig after the war ends."
+      }
+    }
+  ]
+}

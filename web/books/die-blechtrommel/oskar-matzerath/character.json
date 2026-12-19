@@ -1,0 +1,8 @@
+{
+  "$schema": "../../../schemas/character.schema.json",
+  "name": { "de": "Oskar Matzerath" },
+  "description": {
+    "de": "Erzähler; hört mit drei Jahren auf zu wachsen und trommelt.",
+    "en": "The narrator; stops growing at three and drums."
+  }
+}
